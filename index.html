@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Montažne kuće Vuković — Prirodni domovi od drveta</title>
+  <meta name="description" content="Montažne kuće Vuković — gradimo tople, ekološke domove od prirodnih materijala. Brzo, kvalitetno, sa garancijom i vijekom trajanja do 100 godina." />
+  <meta name="theme-color" content="#8a3f22" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='24'%20fill='%238a3f22'/%3E%3Ctext%20x='50'%20y='74'%20font-family='Georgia,serif'%20font-size='70'%20font-weight='700'%20text-anchor='middle'%20fill='%23f7f1e6'%3EV%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: oklch(0.97 0.01 85);
+      --foreground: oklch(0.20 0.02 50);
+      --card: oklch(0.99 0.005 85);
+      --primary: oklch(0.50 0.12 45);
+      --primary-strong: oklch(0.44 0.13 42);
+      --primary-foreground: oklch(0.98 0.005 85);
+      --secondary: oklch(0.92 0.02 75);
+      --muted-foreground: oklch(0.45 0.02 50);
+      --accent: oklch(0.45 0.10 145);
+      --border: oklch(0.88 0.02 75);
+      --ring: oklch(0.50 0.12 45);
+      --radius: 0.9rem;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; background: var(--background); }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--foreground);
+      background: var(--background);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: var(--font-serif); line-height: 1.1; letter-spacing: -0.02em; }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+
+    .container { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── Buttons ─────────────────────────────── */
+    .btn {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; border: none; transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s ease, background .3s ease;
+    }
+    .btn svg { width: 1.05rem; height: 1.05rem; position: relative; z-index: 1; }
+    .btn > * { position: relative; z-index: 1; }
+    /* continuous shine sweep */
+    .btn::after {
+      content: ""; position: absolute; top: 0; left: -150%; width: 60%; height: 100%; z-index: 0;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+      transform: skewX(-20deg); animation: shine 4.5s ease-in-out infinite;
+    }
+    .btn-light::after { background: linear-gradient(100deg, transparent, color-mix(in oklch, var(--primary), transparent 70%), transparent); }
+    @keyframes shine { 0% { left: -150%; } 55%, 100% { left: 150%; } }
+    .btn svg { width: 1.05rem; height: 1.05rem; }
+    .btn-primary { background: var(--primary); color: var(--primary-foreground); padding: 0.85rem 1.75rem; box-shadow: 0 10px 30px -10px rgba(120,55,25,.6); }
+    .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -14px rgba(120,55,25,.6); background: var(--primary-strong); }
+    .btn-ghost { background: rgba(255,255,255,.1); color: #fff; padding: 0.85rem 1.75rem; border: 1px solid rgba(255,255,255,.4); backdrop-filter: blur(10px); }
+    .btn-ghost:hover { background: rgba(255,255,255,.22); }
+    .btn-light { background: var(--background); color: var(--primary); padding: 1rem 2rem; font-size: 1.1rem; font-weight: 700; box-shadow: 0 20px 40px -12px rgba(0,0,0,.35); }
+    .btn-light:hover { transform: translateY(-4px); }
+
+    /* ── Header / Nav ────────────────────────── */
+    header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      transition: background .35s ease, border-color .35s ease, backdrop-filter .35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled {
+      background: color-mix(in oklch, var(--background), transparent 15%);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--border);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+    .brand { display: flex; flex-direction: column; line-height: 1; }
+    .brand-top { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: #fff; transition: color .35s ease; }
+    header.scrolled .brand-top { color: var(--foreground); }
+    .brand-sub { font-family: var(--font-serif); font-size: 0.9rem; font-weight: 600; color: var(--primary); }
+
+    .nav-links { display: none; align-items: center; gap: 2rem; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,.82); position: relative; transition: color .3s ease; }
+    header.scrolled .nav-links a { color: var(--muted-foreground); }
+    .nav-links a::after { content:""; position:absolute; left:0; bottom:-5px; height:2px; width:0; background: var(--primary); transition: width .35s cubic-bezier(.16,1,.3,1); }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta { display: none; }
+    .menu-btn { background: none; border: none; color: #fff; cursor: pointer; transition: color .35s ease; }
+    header.scrolled .menu-btn { color: var(--foreground); }
+    .menu-btn svg { width: 1.6rem; height: 1.6rem; }
+
+    .mobile-menu { display: none; border-top: 1px solid var(--border); background: var(--background); }
+    .mobile-menu.open { display: block; }
+    .mobile-menu ul { padding: 0.5rem 1.5rem 1.25rem; }
+    .mobile-menu a { display: block; padding: 0.85rem 0; font-weight: 500; color: var(--foreground); }
+    .mobile-menu .btn { width: 100%; justify-content: center; margin-top: 0.5rem; }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .nav-cta { display: inline-flex; }
+      .menu-btn { display: none; }
+    }
+
+    /* ── Hero ────────────────────────────────── */
+    .hero { position: relative; min-height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); animation: kenburns 18s ease-out forwards; }
+    @keyframes kenburns { to { transform: scale(1); } }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.72), rgba(0,0,0,.48), rgba(0,0,0,.85)); }
+    .hero-vignette { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(0,0,0,.4) 100%); }
+    .hero-inner { position: relative; z-index: 2; text-align: center; max-width: 48rem; padding: 0 1.5rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: .5rem; width: fit-content; margin: 0 auto 1.5rem;
+      border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1);
+      backdrop-filter: blur(10px); padding: .4rem 1rem; font-size: .72rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: .2em; color: rgba(255,255,255,.9);
+    }
+    .badge svg { width: .9rem; height: .9rem; }
+
+    .hero h1 { font-size: clamp(2.75rem, 8vw, 4.5rem); font-weight: 600; color: #fff; }
+    .hero p { margin: 1.5rem auto 0; max-width: 34rem; color: rgba(255,255,255,.85); font-size: 1.05rem; }
+    .hero-actions { margin-top: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    @media (min-width: 640px) { .hero-actions { flex-direction: row; justify-content: center; } }
+
+    .stats { margin: 3.5rem auto 0; max-width: 32rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+    .stat { border-radius: 1.1rem; padding: 1rem .75rem; color: #fff; background: color-mix(in oklch, var(--card), transparent 78%); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.18); }
+    .stat b { display: block; font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600; }
+    .stat span { display: block; margin-top: .25rem; font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,.7); }
+
+    .scroll-cue { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2; color: rgba(255,255,255,.7); }
+    .scroll-cue svg { width: 1.5rem; height: 1.5rem; animation: bounce 1.6s infinite; }
+    @keyframes bounce { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(8px);} }
+
+    /* text gradient accent */
+    .text-gradient {
+      background: linear-gradient(100deg, var(--primary), color-mix(in oklch, var(--primary), white 40%), var(--accent));
+      background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+
+    /* ── Sections ────────────────────────────── */
+    section { padding: 7rem 0; }
+    .section-head { max-width: 40rem; margin: 0 auto; text-align: center; }
+    .eyebrow { font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; color: var(--primary); }
+    .section-head h2 { margin-top: .75rem; font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; }
+    .section-head p { margin-top: 1rem; color: var(--muted-foreground); }
+
+    .bg-secondary { background: var(--secondary); }
+
+    /* ── Features ────────────────────────────── */
+    .grid-4 { margin-top: 4rem; display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .card {
+      height: 100%; border-radius: 1.5rem; border: 1px solid var(--border); background: var(--card);
+      padding: 1.75rem; transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -18px color-mix(in oklch, var(--primary), transparent 55%); }
+    .icon-badge {
+      display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem;
+      border-radius: 1.1rem; background: color-mix(in oklch, var(--primary), transparent 90%); color: var(--primary);
+      transition: transform .3s ease, background .3s ease, color .3s ease;
+    }
+    .icon-badge svg { width: 1.7rem; height: 1.7rem; }
+    .card:hover .icon-badge { transform: scale(1.1); background: var(--primary); color: var(--primary-foreground); }
+    .card h3 { margin-top: 1.25rem; font-size: 1.3rem; font-weight: 600; }
+    .card p { margin-top: .5rem; font-size: .9rem; color: var(--muted-foreground); }
+
+    /* ── Process ─────────────────────────────── */
+    .process-grid { position: relative; margin-top: 4rem; display: grid; gap: 2rem; grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .process-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .process-grid { grid-template-columns: repeat(4, 1fr); } }
+    .process-line { display: none; position: absolute; left: 0; right: 0; top: 1.75rem; height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); }
+    @media (min-width: 1024px) { .process-line { display: block; } }
+    .step-num {
+      display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem;
+      border-radius: 1.1rem; border: 1px solid var(--border); background: var(--card);
+      font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--primary);
+      box-shadow: 0 4px 10px -4px rgba(0,0,0,.1); transition: transform .3s ease, background .3s ease, color .3s ease;
+    }
+    .step:hover .step-num { transform: translateY(-4px); background: var(--primary); color: var(--primary-foreground); }
+    .step h3 { margin-top: 1.25rem; font-size: 1.25rem; font-weight: 600; }
+    .step p { margin-top: .5rem; font-size: .9rem; color: var(--muted-foreground); }
+
+    /* ── Gallery ─────────────────────────────── */
+    .masonry { margin-top: 4rem; column-count: 1; column-gap: 1rem; }
+    @media (min-width: 640px) { .masonry { column-count: 2; } }
+    @media (min-width: 1024px) { .masonry { column-count: 3; } }
+    .masonry-item {
+      position: relative; display: block; width: 100%; margin-bottom: 1rem; overflow: hidden;
+      border-radius: 1.25rem; border: 1px solid var(--border); background: var(--card); cursor: pointer;
+      transition: transform .6s cubic-bezier(.16,1,.3,1), box-shadow .6s ease;
+    }
+    .masonry-item:hover { transform: scale(1.03) translateY(-4px); box-shadow: 0 30px 60px -15px rgba(70,40,20,.35); }
+    .masonry-item img { width: 100%; }
+    .masonry-item .overlay {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: color-mix(in oklch, var(--primary), transparent 100%); opacity: 0; transition: all .3s ease;
+    }
+    .masonry-item:hover .overlay { background: color-mix(in oklch, var(--primary), transparent 65%); opacity: 1; }
+    .overlay span { display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 999px; background: color-mix(in oklch, var(--background), transparent 8%); color: var(--primary); }
+    .overlay svg { width: 1.25rem; height: 1.25rem; }
+
+    /* ── Lightbox ────────────────────────────── */
+    .lightbox { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(0,0,0,.88); backdrop-filter: blur(10px); }
+    .lightbox.open { display: flex; animation: fade .3s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .lightbox img { max-height: 85vh; max-width: 100%; border-radius: .75rem; object-fit: contain; }
+    .lb-btn { position: absolute; background: none; border: none; color: rgba(255,255,255,.8); cursor: pointer; transition: color .2s ease; }
+    .lb-btn:hover { color: #fff; }
+    .lb-btn svg { width: 2.2rem; height: 2.2rem; }
+    .lb-close { top: 1.25rem; right: 1.25rem; }
+    .lb-prev { left: .75rem; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: .75rem; top: 50%; transform: translateY(-50%); }
+    @media (min-width: 640px) { .lb-prev { left: 1.5rem; } .lb-next { right: 1.5rem; } }
+
+    /* ── Contact ─────────────────────────────── */
+    .contact { position: relative; overflow: hidden; text-align: center; }
+    .contact-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .contact-overlay { position: absolute; inset: 0; background: color-mix(in oklch, var(--primary), transparent 8%); }
+    .contact-inner { position: relative; z-index: 2; max-width: 48rem; margin: 0 auto; }
+    .contact h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; color: var(--primary-foreground); }
+    .contact > .contact-inner > p { margin: 1rem auto 0; max-width: 34rem; color: color-mix(in oklch, var(--primary-foreground), transparent 10%); }
+    .contact-details { margin-top: 3rem; display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .contact-details { grid-template-columns: repeat(3, 1fr); } }
+    .detail { display: flex; flex-direction: column; align-items: center; gap: .5rem; color: color-mix(in oklch, var(--primary-foreground), transparent 10%); }
+    .detail svg { width: 1.5rem; height: 1.5rem; }
+    .detail p { font-size: .9rem; font-weight: 500; }
+
+    /* ── Footer ──────────────────────────────── */
+    footer { border-top: 1px solid var(--border); background: var(--background); padding: 2.5rem 0; }
+    .footer-inner { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; } }
+    .footer-inner .f-brand { font-family: var(--font-serif); font-size: 1rem; font-weight: 700; }
+    .footer-inner .f-brand span { color: var(--primary); }
+    .footer-inner small, .footer-inner p.f-sub { color: var(--muted-foreground); font-size: .9rem; }
+    .footer-inner .f-sub { margin-top: .25rem; }
+
+    /* ── Floating call button (mobile) ───────── */
+    .fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); box-shadow: 0 12px 28px -8px rgba(120,55,25,.7); animation: float 6s ease-in-out infinite; }
+    .fab svg { width: 1.4rem; height: 1.4rem; }
+    @keyframes float { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-8px);} }
+    @media (min-width: 768px) { .fab { display: none; } }
+
+    /* ── Scroll reveal ───────────────────────── */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* hero entrance */
+    .fade-up { opacity: 0; transform: translateY(24px); animation: fadeUp .9s cubic-bezier(.16,1,.3,1) forwards; }
+    .d1 { animation-delay: .1s; } .d2 { animation-delay: .25s; } .d3 { animation-delay: .4s; } .d4 { animation-delay: .6s; }
+    @keyframes fadeUp { to { opacity: 1; transform: none; } }
+
+    /* ── Hero aurora (always-on colored glow) ── */
+    .aurora { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .aurora span {
+      position: absolute; display: block; width: 34rem; height: 34rem; border-radius: 50%;
+      filter: blur(90px); opacity: .5; mix-blend-mode: screen;
+    }
+    .aurora .a1 { top: -8rem; left: -6rem; background: radial-gradient(circle, var(--primary), transparent 68%); animation: drift1 16s ease-in-out infinite; }
+    .aurora .a2 { bottom: -10rem; right: -6rem; background: radial-gradient(circle, var(--accent), transparent 68%); animation: drift2 22s ease-in-out infinite; }
+    .aurora .a3 { top: 30%; left: 40%; width: 24rem; height: 24rem; background: radial-gradient(circle, color-mix(in oklch, var(--primary), white 25%), transparent 65%); animation: drift3 19s ease-in-out infinite; opacity: .35; }
+    @keyframes drift1 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(8rem,4rem) scale(1.2);} }
+    @keyframes drift2 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(-7rem,-5rem) scale(1.15);} }
+    @keyframes drift3 { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(-5rem,3rem) scale(.85);} }
+
+    /* floating light particles in hero */
+    .particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    .particles i {
+      position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,.6); box-shadow: 0 0 8px rgba(255,255,255,.5);
+      animation: rise linear infinite;
+    }
+    @keyframes rise { 0% { transform: translateY(0) scale(1); opacity: 0; } 10% { opacity: .8; } 100% { transform: translateY(-90vh) scale(.4); opacity: 0; } }
+
+    /* ── Animated gradient border beam on cards ── */
+    .card { background-clip: padding-box; }
+    .card::after {
+      content: ""; position: absolute; inset: -1px; border-radius: inherit; z-index: -1; padding: 1px;
+      background: conic-gradient(from var(--beam, 0deg), transparent 0deg, var(--primary) 60deg, var(--accent) 120deg, transparent 180deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: 0; transition: opacity .4s ease; animation: beam-rotate 4s linear infinite;
+    }
+    .card:hover::after { opacity: 1; }
+    @property --beam { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    @keyframes beam-rotate { to { --beam: 360deg; } }
+
+    /* section divider glow line */
+    .divider-glow { height: 1px; border: 0; background: linear-gradient(to right, transparent, var(--primary), transparent); opacity: .4; }
+
+    /* ── Scroll progress bar ─────────────────── */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; z-index: 60; height: 3px; width: 100%;
+      transform: scaleX(0); transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--primary), color-mix(in oklch, var(--primary), white 35%), var(--accent));
+      will-change: transform;
+    }
+
+    /* ── Card 3D tilt + spotlight ────────────── */
+    .card { position: relative; transform-style: preserve-3d; will-change: transform; }
+    .card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      opacity: 0; transition: opacity .4s ease;
+      background: radial-gradient(18rem 18rem at var(--mx, 50%) var(--my, 0%), color-mix(in oklch, var(--primary), transparent 82%), transparent 60%);
+    }
+    .card:hover::before { opacity: 1; }
+    .card > * { position: relative; }
+
+    /* ── Reveal directions ───────────────────── */
+    .reveal-left { opacity: 0; transform: translateX(-48px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+    .reveal-right { opacity: 0; transform: translateX(48px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+    .reveal-left.is-visible, .reveal-right.is-visible { opacity: 1; transform: none; }
+
+    /* ── Animated gradient blobs behind sections ─ */
+    #prednosti, #proces { position: relative; overflow: hidden; }
+    .blob {
+      position: absolute; z-index: 0; width: 30rem; height: 30rem; border-radius: 50%;
+      filter: blur(80px); opacity: .18; pointer-events: none;
+      background: radial-gradient(circle at 30% 30%, var(--primary), transparent 70%);
+      animation: blob-move 20s ease-in-out infinite;
+    }
+    .blob-2 { background: radial-gradient(circle at 30% 30%, var(--accent), transparent 70%); animation-duration: 26s; animation-direction: reverse; }
+    @keyframes blob-move { 0%,100%{ transform: translate(0,0) scale(1);} 33%{ transform: translate(6rem,-3rem) scale(1.15);} 66%{ transform: translate(-4rem,4rem) scale(.9);} }
+    #prednosti .container, #proces .container { position: relative; z-index: 1; }
+
+    /* stat count highlight */
+    .stat.pulse { animation: statpulse .5s ease; }
+    @keyframes statpulse { 50% { transform: scale(1.08); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; scroll-behavior: auto; }
+      .reveal, .fade-up, .reveal-left, .reveal-right { opacity: 1 !important; transform: none !important; }
+      .progress-bar { display: none; }
+      .card { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <!-- Header -->
+  <header id="header">
+    <div class="container">
+      <nav>
+        <a href="#pocetna" class="brand" aria-label="Montažne kuće Vuković">
+          <span class="brand-top">Montažne kuće</span>
+          <span class="brand-sub">Vuković</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#pocetna">Početna</a></li>
+          <li><a href="#prednosti">Prednosti</a></li>
+          <li><a href="#galerija">Galerija</a></li>
+          <li><a href="#proces">Proces</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <a href="tel:+38766084444" class="btn btn-primary nav-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          066 084 444
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Otvori meni">
+          <svg id="iconMenu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg id="iconClose" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </nav>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#pocetna">Početna</a></li>
+        <li><a href="#prednosti">Prednosti</a></li>
+        <li><a href="#galerija">Galerija</a></li>
+        <li><a href="#proces">Proces</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="tel:+38766084444" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          066 084 444
+        </a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="pocetna">
+    <img class="hero-bg" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.14%20%288%29-btHKAzu5JAzqOMUvJoUHLftXlkTaf9.jpeg" alt="Montažna drvena kuća u prirodnom okruženju" />
+    <div class="hero-overlay"></div>
+    <div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+    <div class="particles" id="particles"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-inner">
+      <div class="badge fade-up">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg>
+        Potpuno prirodno · brzo · kvalitetno
+      </div>
+      <h1 class="fade-up d1">Montažne kuće <span class="text-gradient">Vuković</span></h1>
+      <p class="fade-up d2">Gradimo tople, ekološke domove od prirodnih materijala — spoj tradicionalnog zanata i modernog dizajna, sa garancijom i vijekom trajanja do 100 godina.</p>
+      <div class="hero-actions fade-up d3">
+        <a href="tel:+38766084444" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Pozovite nas
+        </a>
+        <a href="#galerija" class="btn btn-ghost">Pogledajte radove</a>
+      </div>
+      <div class="stats fade-up d4">
+        <div class="stat"><b data-count="100" data-suffix="+">0</b><span>Izgrađenih domova</span></div>
+        <div class="stat"><b>50–100</b><span>Godina trajanja</span></div>
+        <div class="stat"><b data-count="2" data-suffix=" god.">0</b><span>Garancija</span></div>
+      </div>
+    </div>
+    <a href="#prednosti" class="scroll-cue" aria-label="Skrolujte dole">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </a>
+  </section>
+
+  <!-- Features -->
+  <section id="prednosti">
+    <div class="blob" style="top:-6rem;left:-8rem"></div>
+    <div class="blob blob-2" style="bottom:-8rem;right:-6rem"></div>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Zašto baš mi</p>
+        <h2>Vaš dom — <span class="text-gradient">prirodno</span> i pouzdano</h2>
+        <p>Spajamo tradiciju montažne gradnje sa savremenim standardima kako bismo vam isporučili dom u koji ćete se odmah zaljubiti.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card reveal">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></div>
+          <h3>Eko materijali</h3>
+          <p>Gradimo od prirodnog drveta i zdravih, ekoloških materijala koji stvaraju toplu i zdravu klimu u vašem domu.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12l-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg></div>
+          <h3>Kvalitetna gradnja</h3>
+          <p>Precizan zanat i pažnja prema svakom detalju — svaka kuća je izrađena da traje generacijama.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Garancija 2 godine</h3>
+          <p>Na svaki izgrađeni objekat pružamo punu garanciju od dvije godine i podršku nakon useljenja.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h3>Vijek trajanja 50–100 god.</h3>
+          <p>Pravilnom gradnjom i kvalitetnim materijalima obezbjeđujemo dugovječnost objekta od 50 do 100 godina.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="galerija" class="bg-secondary">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Galerija</p>
+        <h2>Naši izgrađeni <span class="text-gradient">objekti</span></h2>
+        <p>Pogledajte izbor montažnih kuća koje smo izgradili — od modernih A-frame vikendica do prostranih porodičnih domova.</p>
+      </div>
+      <div class="masonry" id="masonry"></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="proces">
+    <div class="blob blob-2" style="top:-8rem;right:-8rem"></div>
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Kako radimo</p>
+        <h2>Od ideje do <span class="text-gradient">useljenja</span></h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-line"></div>
+        <div class="step reveal"><div class="step-num">01</div><h3>Konsultacija i ideja</h3><p>Razgovaramo o vašim željama, lokaciji i budžetu te zajedno definišemo izgled i veličinu vašeg budućeg doma.</p></div>
+        <div class="step reveal"><div class="step-num">02</div><h3>Projekat i ponuda</h3><p>Izrađujemo nacrt i detaljnu ponudu sa jasnim rokovima — bez skrivenih troškova i iznenađenja.</p></div>
+        <div class="step reveal"><div class="step-num">03</div><h3>Izrada i montaža</h3><p>Elementi se izrađuju u kontrolisanim uslovima, a zatim brzo i precizno montiraju na vašoj lokaciji.</p></div>
+        <div class="step reveal"><div class="step-num">04</div><h3>Predaja ključeva</h3><p>Predajemo vam useljiv, topao dom uz garanciju i punu podršku nakon završetka radova.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="kontakt" class="contact">
+    <img class="contact-bg" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13%20%287%29-MMOXc9mFizVxt0jTIo9DItL3yRXHIR.jpeg" alt="Montažna kuća Vuković" />
+    <div class="contact-overlay"></div>
+    <div class="hero-vignette" style="opacity:.6"></div>
+    <div class="container">
+      <div class="contact-inner reveal">
+        <h2>Spremni da izgradimo vaš dom?</h2>
+        <p>Pozovite nas i dogovorite besplatnu konsultaciju. Rado ćemo odgovoriti na sva vaša pitanja i pomoći vam da ostvarite svoj san o prirodnom domu.</p>
+        <a href="tel:+38766084444" class="btn btn-light" style="margin-top:2rem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +387 66 084 444
+        </a>
+        <div class="contact-details">
+          <div class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><p>+387 66 084 444</p></div>
+          <div class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><p>Bosna i Hercegovina</p></div>
+          <div class="detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><p>Pon — Sub: 08—18h</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <p class="f-brand">Montažne kuće <span>Vuković</span></p>
+        <p class="f-sub">Potpuno prirodno, brzo i kvalitetno.</p>
+      </div>
+      <small id="copy"></small>
+    </div>
+  </footer>
+
+  <!-- Floating call button -->
+  <a href="tel:+38766084444" class="fab" aria-label="Pozovite nas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Zatvori"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Prethodna slika"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <img id="lbImg" src="" alt="Uvećani prikaz montažne kuće" />
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Sljedeća slika"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+  </div>
+
+  <script>
+    // Gallery images
+    var images = [
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13%20%281%29-hxXrsh0tRiKoGjWyETKCP4EvdSxXot.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.14%20%281%29-LqyDBe8lU2APLVcYcOvDGDSJ0oQLnf.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.14%20%282%29-1NwnJNZqoaz8TPHiHLUNJerj4bKu15.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13%20%289%29-9muozWiT2N1hEkgqlO9cN6L6Hf29dq.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13%20%287%29-MMOXc9mFizVxt0jTIo9DItL3yRXHIR.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13%20%285%29-iVHlpL1IyQR6PtjxaqCTqgKh31aj8d.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.14%20%286%29-oJHBhatmKOi1HOK9rCTPIAHjcdlhsw.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.14%20%287%29-fSsHfzeR6LVdN9oL1ZRwzRmBpmnpgN.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.15-UUcHL9S4fJ8SetIpWKFmIRn9xJosQM.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.12%20%286%29-S5nMgyC9Id6s38iJ0hQUyM9eJ1gTZs.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13-B8gll16aAsndoDsBMo05MY1BXMiouS.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13%20%288%29-tAmIUlcwSfXqj5HxZte2cQ45GGcysE.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.12%20%285%29-gzEMpthA30IEPah2TQXwGVsKrWTI2X.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13%20%282%29-xxNgO9yrTCvo98pda6iklLol8oRt6i.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.14%20%283%29-8cEBTXdYpUOdODUXMu6hsnmKmGJ3An.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13%20%283%29-PpLCT1y6YKTogJCvcmbRsSSMYHJAso.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.12%20%281%29-7oWjJWqxXhUgMnnWrDVU1ZTZoup3df.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.14%20%284%29-plDPuNI3w83yJx5MKrYIhiWqSIzkkP.jpeg",
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-06-04%20at%2015.34.13%20%286%29-y2pLiOgIkeqILA7n9XcjUoqDiWwQGr.jpeg"
+    ];
+
+    // Build masonry gallery
+    var masonry = document.getElementById("masonry");
+    images.forEach(function (src, i) {
+      var btn = document.createElement("button");
+      btn.className = "masonry-item reveal";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Otvori sliku " + (i + 1));
+      btn.innerHTML =
+        '<img loading="lazy" src="' + src + '" alt="Montažna kuća Vuković — projekat ' + (i + 1) + '" />' +
+        '<span class="overlay"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span></span>';
+      btn.addEventListener("click", function () { openLightbox(i); });
+      masonry.appendChild(btn);
+    });
+
+    // Header scroll state
+    var header = document.getElementById("header");
+    function onScroll() { header.classList.toggle("scrolled", window.scrollY > 24); }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Mobile menu
+    var menuBtn = document.getElementById("menuBtn");
+    var mobileMenu = document.getElementById("mobileMenu");
+    var iconMenu = document.getElementById("iconMenu");
+    var iconClose = document.getElementById("iconClose");
+    function toggleMenu(open) {
+      mobileMenu.classList.toggle("open", open);
+      iconMenu.style.display = open ? "none" : "block";
+      iconClose.style.display = open ? "block" : "none";
+    }
+    menuBtn.addEventListener("click", function () { toggleMenu(!mobileMenu.classList.contains("open")); });
+    mobileMenu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { toggleMenu(false); }); });
+
+    // Scroll reveal
+    var revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e, idx) {
+          if (e.isIntersecting) {
+            var delay = (Array.prototype.indexOf.call(e.target.parentNode.children, e.target) % 4) * 110;
+            setTimeout(function () { e.target.classList.add("is-visible"); }, delay);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+    }
+
+    // Lightbox
+    var lightbox = document.getElementById("lightbox");
+    var lbImg = document.getElementById("lbImg");
+    var current = 0;
+    function openLightbox(i) { current = i; lbImg.src = images[i]; lightbox.classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeLightbox() { lightbox.classList.remove("open"); document.body.style.overflow = ""; }
+    function show(delta) { current = (current + delta + images.length) % images.length; lbImg.src = images[current]; }
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); show(-1); });
+    document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); show(1); });
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") show(-1);
+      if (e.key === "ArrowRight") show(1);
+    });
+
+    // Footer year
+    document.getElementById("copy").textContent = "© " + new Date().getFullYear() + " Montažne kuće Vuković. Sva prava zadržana.";
+
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Scroll progress bar
+    var progressBar = document.getElementById("progressBar");
+    function updateProgress() {
+      var h = document.documentElement;
+      var scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+      progressBar.style.transform = "scaleX(" + Math.min(scrolled, 1) + ")";
+    }
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+
+    if (!reduceMotion) {
+      // Floating hero particles
+      var pWrap = document.getElementById("particles");
+      if (pWrap) {
+        for (var pi = 0; pi < 18; pi++) {
+          var dot = document.createElement("i");
+          var size = 3 + Math.random() * 5;
+          dot.style.left = Math.random() * 100 + "%";
+          dot.style.width = dot.style.height = size + "px";
+          dot.style.opacity = 0.3 + Math.random() * 0.5;
+          dot.style.animationDuration = 8 + Math.random() * 10 + "s";
+          dot.style.animationDelay = -(Math.random() * 15) + "s";
+          pWrap.appendChild(dot);
+        }
+      }
+
+      // Hero parallax
+      var heroBg = document.querySelector(".hero-bg");
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY;
+        if (y < window.innerHeight) heroBg.style.transform = "scale(1.08) translateY(" + y * 0.25 + "px)";
+      }, { passive: true });
+
+      // Card 3D tilt + spotlight
+      document.querySelectorAll(".card").forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width;
+          var py = (e.clientY - r.top) / r.height;
+          card.style.transform = "translateY(-6px) perspective(800px) rotateX(" + (py - 0.5) * -8 + "deg) rotateY(" + (px - 0.5) * 8 + "deg)";
+          card.style.setProperty("--mx", px * 100 + "%");
+          card.style.setProperty("--my", py * 100 + "%");
+        });
+        card.addEventListener("mouseleave", function () { card.style.transform = ""; });
+      });
+
+      // Animated counters
+      var counters = document.querySelectorAll("[data-count]");
+      var cObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var target = parseInt(el.getAttribute("data-count"), 10);
+          var suffix = el.getAttribute("data-suffix") || "";
+          var start = performance.now(), dur = 1400;
+          function tick(now) {
+            var p = Math.min((now - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+            else { var s = el.closest(".stat"); if (s) s.classList.add("pulse"); }
+          }
+          requestAnimationFrame(tick);
+          cObserver.unobserve(el);
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(function (c) { cObserver.observe(c); });
+    }
+  </script>
+</body>
+</html>
